@@ -1,0 +1,17 @@
+name: DevSecOps CICD Pipeline
+on:
+  push:
+    branches:
+      - qa
+    paths:
+      - client/**
+      - server/**
+      - .github/workflows/qa-cicd.yml
+
+
+jobs:
+  gitleaks-scan:
+    name: Gitleals Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: 
