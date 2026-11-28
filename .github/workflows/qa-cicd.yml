@@ -14,4 +14,23 @@ jobs:
     name: Gitleals Scan
     runs-on: ubuntu-latest
     steps:
-      - name: 
+      - name: Checkout Source Code
+        uses: actions/checkout@v5
+
+      - name: Run Gitleaks Scan
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo" \
+            zricethezav/gitleaks:latest detect \
+            --source=/repo \
+            --report-format=json \
+            --report-path=/repo/gitleaks-report.json \
+            --redact \
+            --exit-code 0
+            
+      - name: Upload Gitleaks Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
+          if-no-files-found: warn
