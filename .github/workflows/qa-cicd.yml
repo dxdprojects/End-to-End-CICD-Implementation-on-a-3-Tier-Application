@@ -155,7 +155,45 @@ jobs:
           path: client-trivy-fs-report.txt
           if-no-files-found: warn
 
-
+  server-trivy-fs:
+      name: Server Trivy FileSystem Scan
+      runs-on: ubuntu-latest
+      needs: gitleaks-scan
+      steps:
+        - name: Checkout Source Code
+          uses: actions/checkout@v5
+        - name: Run Trivy FS Scan on server folder (JSON)
+          run: |
+            docker run --rm \
+              -v "${{ github.workspace }}:/repo" \
+              aquasec/trivy:latest fs /repo/server \
+              --format json \
+              --output /repo/server-trivy-fs-report.json \
+              --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              --exit-code 0
+        - name: Run Trivy FS Scan on server folder (TABLE)
+          run: |
+            docker run --rm \
+              -v "${{ github.workspace }}:/repo" \
+              aquasec/trivy:latest fs /repo/server \
+              --format table \
+              --output /repo/server-trivy-fs-report.txt \
+              --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              --exit-code 0
+        - name: Upload Server Trivy JSON Report
+          uses: actions/upload-artifact@v7
+          with:
+            name: server-trivy-fs-json-report
+            path: server-trivy-fs-report.json
+            if-no-files-found: warn
+        - name: Upload Server Trivy TABLE Report
+          uses: actions/upload-artifact@v7
+          with:
+            name: server-trivy-fs-table-report
+            path: server-trivy-fs-report.txt
+            if-no-files-found: warn
 
 
 
