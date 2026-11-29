@@ -11,7 +11,7 @@ on:
 
 jobs:
   gitleaks-scan:
-    name: Gitleals Scan
+    name: Gitleaks Scan
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source Code
@@ -110,3 +110,26 @@ jobs:
           path: checkov-dockerfile-report.json
           if-no-files-found: warn
         
+  client-trivy-fs:
+    name: Client Trivy FileSystem Scan
+    runs-on: ubuntu-latest
+    needs: gitleaks-scan
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v5
+      - name: Install Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: latest
+          cache: true
+      - name: Verify Trivy Installation
+        run: |
+          trivy --verison
+          which trivy
+
+
+
+
+
+
+
