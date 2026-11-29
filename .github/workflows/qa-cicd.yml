@@ -119,83 +119,77 @@ jobs:
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v5
-      - name: Install Trivy
+      - name: Run Trivy FS Scan on client folder (JSON)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          version: latest
-          cache: true
-      - name: Verify Trivy Installation
-        run: |
-          trivy --verison
-          which trivy
-      - name: Run Trivy FS Scan on client folder (JSON)
-        run: |
-          trivy fs ./client \
-          --format json \
-          --output client-trivy-fs-report.json \
-          --severity HIGH,CRITICAL \
-          --ignored-unfixed \
-          --exit-code 0
+          scan-type: fs
+          scan-ref: ./client
+          format: json
+          output: client-trivy-fs-report.json
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
       - name: Run Trivy FS Scan on client folder (TABLE)
-        run: |
-          trivy fs ./client \
-          --format table \
-          --output client-trivy-fs-report.json \
-          --severity HIGH,CRITICAL \
-          --ignored-unfixed \
-          --exit-code 0 > client-trivy-fs-report.txt
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ./client
+          format: table
+          output: client-trivy-fs-report.txt
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
       - name: Upload Client Trivy JSON Report
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: client-trivy-fs-json-report
           path: client-trivy-fs-report.json
           if-no-files-found: warn
       - name: Upload Client Trivy TABLE Report
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: client-trivy-fs-table-report
           path: client-trivy-fs-report.txt
-          if-no-files-found: warn
-
+          if-no-files-found: warn  
   server-trivy-fs:
-      name: Server Trivy FileSystem Scan
-      runs-on: ubuntu-latest
-      needs: gitleaks-scan
-      steps:
-        - name: Checkout Source Code
-          uses: actions/checkout@v5
-        - name: Run Trivy FS Scan on server folder (JSON)
-          run: |
-            docker run --rm \
-              -v "${{ github.workspace }}:/repo" \
-              aquasec/trivy:latest fs /repo/server \
-              --format json \
-              --output /repo/server-trivy-fs-report.json \
-              --severity HIGH,CRITICAL \
-              --ignore-unfixed \
-              --exit-code 0
-        - name: Run Trivy FS Scan on server folder (TABLE)
-          run: |
-            docker run --rm \
-              -v "${{ github.workspace }}:/repo" \
-              aquasec/trivy:latest fs /repo/server \
-              --format table \
-              --output /repo/server-trivy-fs-report.txt \
-              --severity HIGH,CRITICAL \
-              --ignore-unfixed \
-              --exit-code 0
-        - name: Upload Server Trivy JSON Report
-          uses: actions/upload-artifact@v7
-          with:
-            name: server-trivy-fs-json-report
-            path: server-trivy-fs-report.json
-            if-no-files-found: warn
-        - name: Upload Server Trivy TABLE Report
-          uses: actions/upload-artifact@v7
-          with:
-            name: server-trivy-fs-table-report
-            path: server-trivy-fs-report.txt
-            if-no-files-found: warn
+    name: Server Trivy FileSystem Scan
+    runs-on: ubuntu-latest
+    needs: gitleaks-scan
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v5
+      - name: Run Trivy FS Scan on server folder (JSON)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ./server
+          format: json
+          output: server-trivy-fs-report.json
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+      - name: Run Trivy FS Scan on server folder (TABLE)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ./server
+          format: table
+          output: server-trivy-fs-report.txt
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+      - name: Upload Server Trivy JSON Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-trivy-fs-json-report
+          path: server-trivy-fs-report.json
+          if-no-files-found: warn
+      - name: Upload Server Trivy TABLE Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-trivy-fs-table-report
+          path: server-trivy-fs-report.txt
+          if-no-files-found: warn
 
 
 
