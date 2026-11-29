@@ -103,7 +103,7 @@ jobs:
           checkov -d . \
           --framework dockerfile \
           --output json > checkov-dockerfile-report.json || true
-      - name: Upload Checkov  Report
+      - name: Upload Checkov Report
         uses: actions/upload-artifact@v7
         with:
           name: checkov-dockerfile-report
@@ -126,7 +126,34 @@ jobs:
         run: |
           trivy --verison
           which trivy
-
+      - name: Run Trivy FS Scan on client folder (JSON)
+        run: |
+          trivy fs ./client \
+          --format json \
+          --output client-trivy-fs-report.json \
+          --severity HIGH,CRITICAL \
+          --ignored-unfixed \
+          --exit-code 0
+      - name: Run Trivy FS Scan on client folder (TABLE)
+        run: |
+          trivy fs ./client \
+          --format table \
+          --output client-trivy-fs-report.json \
+          --severity HIGH,CRITICAL \
+          --ignored-unfixed \
+          --exit-code 0 > client-trivy-fs-report.txt
+      - name: Upload Client Trivy JSON Report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: client-trivy-fs-json-report
+          path: client-trivy-fs-report.json
+          if-no-files-found: warn
+      - name: Upload Client Trivy TABLE Report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: client-trivy-fs-table-report
+          path: client-trivy-fs-report.txt
+          if-no-files-found: warn
 
 
 
