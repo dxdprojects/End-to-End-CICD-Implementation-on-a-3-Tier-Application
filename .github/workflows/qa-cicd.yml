@@ -14,6 +14,7 @@ jobs:
   gitleaks-scan:
     name: Gitleaks Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v5
@@ -41,6 +42,7 @@ jobs:
   checkov-terraform:
     name: Checkov Terraform Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
@@ -66,6 +68,7 @@ jobs:
   checkov-k8s:
     name: Checkov Kubernetes Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
@@ -91,6 +94,7 @@ jobs:
   checkov-dockerfile:
     name: Checkov Dockerfile Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
@@ -116,6 +120,7 @@ jobs:
   client-trivy-fs:
     name: Client Trivy FileSystem Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
@@ -155,6 +160,7 @@ jobs:
   server-trivy-fs:
     name: Server Trivy FileSystem Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
@@ -195,6 +201,7 @@ jobs:
   client-lint:
     name: Client-lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs:
       - client-trivy-fs
       - checkov-dockerfile
@@ -221,6 +228,7 @@ jobs:
   server-lint:
     name: Server-lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs:
       - server-trivy-fs
       - checkov-dockerfile
@@ -247,6 +255,7 @@ jobs:
   client-test:
     name: Client Test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: client-lint
     defaults:
       run:
@@ -269,6 +278,7 @@ jobs:
   server-test:
     name: Server Test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: server-lint
     defaults:
       run:
@@ -291,6 +301,7 @@ jobs:
   sonarqube:
     name: SonarQube Analysis & Quality Gate Check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs:
       - client-test
       - server-test
@@ -321,6 +332,7 @@ jobs:
   client-build:
     name: Clent Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: client-test
 
     defaults:
@@ -344,6 +356,7 @@ jobs:
   docker:
     name: Docker Build & Push
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs:
       - client-build
       - sonarqube
