@@ -410,7 +410,23 @@ jobs:
           name: image-trivy-table-report
           path: image-trivy-report.txt
           if-no-files-found: warn 
+          
+      - name: Generate Source SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path:  .
+          format: spdx-json
+          output-file: source-sbom.spdx.json
+          upload-artifact: true
 
+      - name: Generate Image SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: deepdocker999/nodejs-app:${{ github.sha }}
+          format: spdx-json
+          output-file: source-sbom.spdx.json
+          upload-artifact: true
+          
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
@@ -418,3 +434,6 @@ jobs:
           tags: |
             deepdocker999/nodejs-app:${{ github.sha }}
             deepdocker999/nodejs-app:latest
+            
+      
+      
