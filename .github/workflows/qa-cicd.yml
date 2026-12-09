@@ -362,50 +362,58 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           load: true
-          push: true
+          push: false
           tags: |
             deepdocker999/nodejs-app:${{ github.sha }}
             deepdocker999/nodejs-app:latest
             
-       - name: Install Trivy
-          uses: aquasecurity/trivy-action@v0.36.0
-          with: 
-            version: latest
-            cache: true
-  
-        - name: Verify Trivy Installation
-          run: |
-            trivy --version
-            which trivy
-  
-        - name: Run Trivy Image Scan (JSON)
-          run: |
-            trivy image deepdocker999/nodejs-app:${{ github.sha }}
-              --format json \
-              --output image-trivy-report.json \
-              --severity HIGH,CRITICAL \
-              --ignore-unfixed \
-              --exit-code 0
-  
-        - name: Run Trivy Image Scan (TABLE)
-          run: |
-            trivy image deepdocker999/nodejs-app:${{ github.sha }}
-              --format table \
-              --output image-trivy-report.txt \
-              --severity HIGH,CRITICAL \
-              --ignore-unfixed \
-              --exit-code 0
-  
-        - name: Upload Trivy Image JSON Report
-          uses: actions/upload-artifact@v4
-          with:
-            name: image-trivy-json-report
-            path: image-trivy-report.json
-            if-no-files-found: warn
-  
-        - name: Upload Trivy Image TABLE Report
-          uses: actions/upload-artifact@v4
-          with:
-            name: image-trivy-table-report
-            path: image-trivy-report.txt
-            if-no-files-found: warn 
+      - name: Install Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with: 
+          version: latest
+          cache: true
+
+      - name: Verify Trivy Installation
+        run: |
+          trivy --version
+          which trivy
+
+      - name: Run Trivy Image Scan (JSON)
+        run: |
+          trivy image deepdocker999/nodejs-app:${{ github.sha }}
+            --format json \
+            --output image-trivy-report.json \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 0
+
+      - name: Run Trivy Image Scan (TABLE)
+        run: |
+          trivy image deepdocker999/nodejs-app:${{ github.sha }}
+            --format table \
+            --output image-trivy-report.txt \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 0
+
+      - name: Upload Trivy Image JSON Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-trivy-json-report
+          path: image-trivy-report.json
+          if-no-files-found: warn
+
+      - name: Upload Trivy Image TABLE Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-trivy-table-report
+          path: image-trivy-report.txt
+          if-no-files-found: warn 
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: |
+            deepdocker999/nodejs-app:${{ github.sha }}
+            deepdocker999/nodejs-app:latest
