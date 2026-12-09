@@ -1,12 +1,13 @@
 name: DevSecOps CICD Pipeline
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - client/**
-      - server/**
-      - .github/workflows/qa-cicd.yml
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - client/**
+  #     - server/**
+  #     - .github/workflows/qa-cicd.yml
 
 
 jobs:
