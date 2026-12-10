@@ -21,22 +21,22 @@ variable "nodegroup_name" {
 
 variable "node_instance_type" {
   type    = string
-  default = "t3a.xlarge"
+  default = "t3.medium"
 }
 
 variable "node_desired_size" {
   type    = number
-  default = 2
+  default = 1
 }
 
 variable "node_min_size" {
   type    = number
-  default = 2
+  default = 1
 }
 
 variable "node_max_size" {
   type    = number
-  default = 4
+  default = 2
 }
 
 variable "vpc_cidr" {
